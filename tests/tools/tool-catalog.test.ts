@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { allTools } from "../../src/tools/index.js";
+import { allTools, enabledTools } from "../../src/tools/index.js";
 
 describe("tool catalog", () => {
   it("exposes the full tool surface", () => {
     expect(allTools.length).toBeGreaterThanOrEqual(70);
+  });
+
+  it("offers slash-command tools only when allowed", () => {
+    const names = (allowCommands: boolean) =>
+      enabledTools({ allowCommands }).map((tool) => tool.name);
+    const commandTools = names(true).filter((name) => !names(false).includes(name));
+    expect(commandTools.sort()).toEqual(["mc_entity_run_command_as", "mc_run_command"]);
+    expect(names(false)).toContain("mc_undo_last");
   });
 
   it("gives every tool a unique name", () => {

@@ -43,6 +43,8 @@ const EnvironmentSchema = z.object({
     .default(16 * 1024 * 1024),
   /** Maximum outstanding commands before enqueue fails with `QUEUE_FULL`. */
   BRIDGE_QUEUE_MAX: z.coerce.number().int().positive().default(256),
+  /** Offers the tools that run arbitrary slash commands. Undo cannot reverse those. */
+  BRIDGE_ALLOW_COMMANDS: EnvBoolean.default("false"),
   /** Enables the Prometheus `/metrics` endpoint. */
   BRIDGE_METRICS_ENABLED: EnvBoolean.default("false"),
 });

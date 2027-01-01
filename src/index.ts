@@ -98,6 +98,7 @@ async function main(): Promise<void> {
         structureFiles,
         logger,
         commandTimeoutMs: environment.BRIDGE_COMMAND_TIMEOUT_MS,
+        allowCommands: environment.BRIDGE_ALLOW_COMMANDS,
       }),
   });
   const app = createApp({
