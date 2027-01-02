@@ -1,3 +1,4 @@
+import { areaTools } from "./area-tools.js";
 import { blockTools } from "./block-tools.js";
 import { commandTools } from "./command-tools.js";
 import { effectTools } from "./effect-tools.js";
@@ -30,6 +31,7 @@ export const allTools: readonly ToolDefinition[] = [
   ...commandTools,
   ...serverTools,
   ...undoTools,
+  ...areaTools,
 ];
 
 /** Tools that run arbitrary slash commands, whose effects cannot be undone. */
