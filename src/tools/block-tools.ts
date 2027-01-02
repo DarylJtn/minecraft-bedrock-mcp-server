@@ -24,7 +24,9 @@ export const blockTools: readonly ToolDefinition[] = [
     title: "Get a volume of blocks",
     description:
       "Iterates the blocks in a bounding box, optionally filtered by type. Results " +
-      "are paginated — pass the returned cursor to fetch the next page.",
+      "are paginated — pass the returned cursor to fetch the next page. unreadable_blocks " +
+      "counts blocks on this page that are not loaded or are outside the world: above 0, the " +
+      "result is incomplete, not empty. Use mc_area_keep_loaded first.",
     inputShape: {
       dimension: DimensionSchema,
       from: Vector3Schema,
@@ -44,7 +46,9 @@ export const blockTools: readonly ToolDefinition[] = [
   defineQueuedTool({
     name: "mc_block_contains",
     title: "Check for blocks in a volume",
-    description: "Returns whether any block in a bounding box matches a filter.",
+    description:
+      "Returns whether any block in a bounding box matches a filter. If unreadable_blocks is " +
+      "above 0, part of the box is not loaded and contains=false proves nothing.",
     inputShape: {
       dimension: DimensionSchema,
       from: Vector3Schema,

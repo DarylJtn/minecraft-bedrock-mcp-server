@@ -547,6 +547,7 @@ are logged correctly.
 | Events          | `mc_event_subscribe`, `mc_event_poll`                             |
 | Server          | `mc_server_save_world`, `mc_server_get_status`                    |
 | Undo            | `mc_undo_begin`, `mc_undo_list`, `mc_undo_last`                   |
+| Areas           | `mc_area_keep_loaded`, `mc_area_list`, `mc_area_release`          |
 | Escape hatch    | `mc_run_command` (needs `BRIDGE_ALLOW_COMMANDS=true`)             |
 
 ## Stability and versioning
