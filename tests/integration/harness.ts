@@ -55,6 +55,7 @@ export function createTestHarness(overrides: Record<string, string> = {}): TestH
         structureFiles,
         logger,
         commandTimeoutMs: environment.BRIDGE_COMMAND_TIMEOUT_MS,
+        allowCommands: environment.BRIDGE_ALLOW_COMMANDS,
       }),
   });
   const app = createApp({ environment, logger, queue, subscriptions, sessionManager, tls: null });

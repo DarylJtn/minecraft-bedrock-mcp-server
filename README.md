@@ -483,6 +483,7 @@ a clear message if a required variable is missing. Copy [.env.example](.env.exam
 | `BRIDGE_RATE_LIMIT_RPM`              | `60`         | Per-token request rate on `/mcp`              |
 | `BRIDGE_MAX_BODY_BYTES`              | `16777216`   | Maximum request body size                     |
 | `BRIDGE_QUEUE_MAX`                   | `256`        | Maximum outstanding commands                  |
+| `BRIDGE_ALLOW_COMMANDS`              | `false`      | Offer the tools that run any slash command    |
 | `BRIDGE_METRICS_ENABLED`             | `false`      | Expose the Prometheus `/metrics` endpoint     |
 | `BRIDGE_CORS_ORIGINS`                | _(none)_     | Comma-separated allowed CORS origins          |
 
@@ -529,7 +530,7 @@ are logged correctly.
 
 ## Tool surface
 
-78 tools across 13 domains, consistently named `mc_<domain>_<action>`:
+86 tools across 16 domains (84 by default), consistently named `mc_<domain>_<action>`:
 
 | Domain          | Examples                                                          |
 | --------------- | ----------------------------------------------------------------- |
@@ -545,7 +546,10 @@ are logged correctly.
 | Effects         | `mc_explosion_create`, `mc_lightning_strike`                      |
 | Events          | `mc_event_subscribe`, `mc_event_poll`                             |
 | Server          | `mc_server_save_world`, `mc_server_get_status`                    |
-| Escape hatch    | `mc_run_command`                                                  |
+| Undo            | `mc_undo_begin`, `mc_undo_list`, `mc_undo_last`                   |
+| Areas           | `mc_area_keep_loaded`, `mc_area_list`, `mc_area_release`          |
+| Signs           | `mc_sign_set_text`, `mc_sign_get_text`                            |
+| Escape hatch    | `mc_run_command` (needs `BRIDGE_ALLOW_COMMANDS=true`)             |
 
 ## Stability and versioning
 

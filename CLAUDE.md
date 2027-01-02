@@ -59,7 +59,7 @@ Each MCP client connection gets its own `McpServer` instance + `StreamableHTTPSe
 
 ### Tools (`src/tools/`)
 
-78 tools across 13 domain files assembled in `src/tools/index.ts`. Two kinds:
+86 tools across 16 domain files assembled in `src/tools/index.ts`. Two kinds:
 
 - **Bridge tools** (most): validate input, call `queue.enqueueAndAwait`, return the pack's result. Defined with `defineBridgeTool`.
 - **Local tools** (6 `mc_structure_file_*` + `mc_event_poll` + `mc_event_list_subscriptions`): execute entirely on the MCP server — filesystem ops or subscription registry reads. Defined with `defineLocalTool`.

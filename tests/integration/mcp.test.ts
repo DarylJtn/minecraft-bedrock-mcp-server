@@ -10,7 +10,7 @@ describe("mcp surface", () => {
   let client: Client;
 
   beforeAll(async () => {
-    harness = createTestHarness();
+    harness = createTestHarness({ BRIDGE_ALLOW_COMMANDS: "true" });
     baseUrl = await harness.app.listen({ host: "127.0.0.1", port: 0 });
     client = new Client({ name: "integration-test", version: "0.0.0" });
     const transport = new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp`), {

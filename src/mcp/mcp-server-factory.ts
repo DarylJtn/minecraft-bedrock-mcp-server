@@ -4,7 +4,7 @@ import type { Logger } from "../observability/logger.js";
 import type { CommandQueue } from "../queue/command-queue.js";
 import { SERVER_NAME, SERVER_VERSION } from "../server-info.js";
 import type { StructureFileStore } from "../structures/structure-file-store.js";
-import { allTools } from "../tools/index.js";
+import { enabledTools } from "../tools/index.js";
 import { registerTools } from "./tool-registry.js";
 
 /** Domain services shared by every per-session MCP server. */
@@ -14,6 +14,8 @@ export interface McpServerDependencies {
   readonly structureFiles: StructureFileStore;
   readonly logger: Logger;
   readonly commandTimeoutMs: number;
+  /** Whether clients may run arbitrary slash commands. */
+  readonly allowCommands: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface McpServerDependencies {
  */
 export function createMcpServer(deps: McpServerDependencies): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
-  registerTools(server, allTools, (extra) => ({
+  registerTools(server, enabledTools(deps), (extra) => ({
     queue: deps.queue,
     subscriptions: deps.subscriptions,
     structureFiles: deps.structureFiles,
