@@ -9,6 +9,7 @@ import { playerTools } from "./player-tools.js";
 import { propertyTools } from "./property-tools.js";
 import { scoreboardTools } from "./scoreboard-tools.js";
 import { serverTools } from "./server-tools.js";
+import { signTools } from "./sign-tools.js";
 import { structureFileTools } from "./structure-file-tools.js";
 import { structureTools } from "./structure-tools.js";
 import type { ToolDefinition } from "./tool-definition.js";
@@ -32,6 +33,7 @@ export const allTools: readonly ToolDefinition[] = [
   ...serverTools,
   ...undoTools,
   ...areaTools,
+  ...signTools,
 ];
 
 /** Tools that run arbitrary slash commands, whose effects cannot be undone. */
