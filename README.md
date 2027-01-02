@@ -530,7 +530,7 @@ are logged correctly.
 
 ## Tool surface
 
-81 tools across 14 domains (79 by default), consistently named `mc_<domain>_<action>`:
+86 tools across 16 domains (84 by default), consistently named `mc_<domain>_<action>`:
 
 | Domain          | Examples                                                          |
 | --------------- | ----------------------------------------------------------------- |
@@ -548,6 +548,7 @@ are logged correctly.
 | Server          | `mc_server_save_world`, `mc_server_get_status`                    |
 | Undo            | `mc_undo_begin`, `mc_undo_list`, `mc_undo_last`                   |
 | Areas           | `mc_area_keep_loaded`, `mc_area_list`, `mc_area_release`          |
+| Signs           | `mc_sign_set_text`, `mc_sign_get_text`                            |
 | Escape hatch    | `mc_run_command` (needs `BRIDGE_ALLOW_COMMANDS=true`)             |
 
 ## Stability and versioning
